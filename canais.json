@@ -1,0 +1,26 @@
+[
+  { "id": "tc-premium",  "nome": "Telecine Premium", "grupo": "Telecine", "fontes": { "guiadetv.com": "telecine-premium", "meuguia.tv": "TC1", "claro.com.br": "1_473", "mi.tv": "br#telecine-premium" } },
+  { "id": "tc-action",   "nome": "Telecine Action",  "grupo": "Telecine", "fontes": { "guiadetv.com": "telecine-action", "meuguia.tv": "TC2", "claro.com.br": "1_474", "mi.tv": "br#telecine-action" } },
+  { "id": "tc-pipoca",   "nome": "Telecine Pipoca",  "grupo": "Telecine", "fontes": { "guiadetv.com": "telecine-pipoca", "meuguia.tv": "TC4", "claro.com.br": "1_476", "mi.tv": "br#telecine-pipoca" } },
+  { "id": "tc-fun",      "nome": "Telecine Fun",     "grupo": "Telecine", "fontes": { "guiadetv.com": "telecine-fun", "meuguia.tv": "TC6", "claro.com.br": "1_899", "mi.tv": "br#telecine-fun" } },
+  { "id": "tc-touch",    "nome": "Telecine Touch",   "grupo": "Telecine", "fontes": { "guiadetv.com": "telecine-touch", "meuguia.tv": "TC3", "claro.com.br": "1_475", "mi.tv": "br#telecine-touch" } },
+  { "id": "tc-cult",     "nome": "Telecine Cult",    "grupo": "Telecine", "fontes": { "guiadetv.com": "telecine-cult", "meuguia.tv": "TC5", "claro.com.br": "1_477", "mi.tv": "br#telecine-cult" } },
+
+  { "id": "hbo",           "nome": "HBO",           "grupo": "HBO", "fontes": { "guiadetv.com": "hbo", "meuguia.tv": "HBO", "claro.com.br": "1_437", "mi.tv": "br#hbo" } },
+  { "id": "hbo2",          "nome": "HBO 2",         "grupo": "HBO", "fontes": { "guiadetv.com": "hbo-2", "meuguia.tv": "HB2", "claro.com.br": "1_436", "mi.tv": "br#hbo2" } },
+  { "id": "hbo-plus",      "nome": "HBO Plus",      "grupo": "HBO", "fontes": { "guiadetv.com": "hbo-plus", "meuguia.tv": "HPL", "mi.tv": "br#hbo-plus-brasil-hd" } },
+  { "id": "hbo-family",    "nome": "HBO Family",    "grupo": "HBO", "fontes": { "guiadetv.com": "hbo-family", "meuguia.tv": "HFA", "claro.com.br": "1_439", "mi.tv": "br#hbo-family-hd" } },
+  { "id": "hbo-signature", "nome": "HBO Signature", "grupo": "HBO", "fontes": { "guiadetv.com": "hbo-signature", "meuguia.tv": "HFE", "claro.com.br": "1_440", "mi.tv": "br#hbo-signature" } },
+  { "id": "hbo-mundi",     "nome": "HBO Mundi",     "grupo": "HBO", "fontes": { "guiadetv.com": "hbo-mundi", "claro.com.br": "1_449", "mi.tv": "br#max-1" } },
+  { "id": "hbo-pop",       "nome": "HBO Pop",       "grupo": "HBO", "fontes": { "guiadetv.com": "hbo-pop", "claro.com.br": "1_453", "mi.tv": "br#max-up" } },
+  { "id": "hbo-xtreme",    "nome": "HBO Xtreme",    "grupo": "HBO", "fontes": { "guiadetv.com": "hbo-xtreme", "claro.com.br": "1_446", "mi.tv": "br#maxprime" } },
+  { "id": "cinemax",       "nome": "Cinemax",       "grupo": "HBO", "fontes": { "guiadetv.com": "cinemax", "meuguia.tv": "MNX", "claro.com.br": "1_1041", "mi.tv": "br#cinemax" } },
+
+  { "id": "megapix",          "nome": "Megapix",          "grupo": "Outros", "fontes": { "guiadetv.com": "megapix", "meuguia.tv": "MPX", "claro.com.br": "1_532", "mi.tv": "br#megapix" } },
+  { "id": "space",            "nome": "Space",            "grupo": "Outros", "fontes": { "guiadetv.com": "space", "meuguia.tv": "SPA", "claro.com.br": "1_897", "mi.tv": "br#space" } },
+  { "id": "tnt",              "nome": "TNT",              "grupo": "Outros", "fontes": { "guiadetv.com": "tnt", "meuguia.tv": "TNT", "claro.com.br": "1_478", "mi.tv": "br#tnt" } },
+  { "id": "paramount",        "nome": "Paramount",        "grupo": "Outros", "fontes": { "guiadetv.com": "paramount-network", "meuguia.tv": "PAR", "mi.tv": "br#paramount-channel" } },
+  { "id": "studio-universal", "nome": "Studio Universal", "grupo": "Outros", "fontes": { "guiadetv.com": "studio-universal", "meuguia.tv": "HAL", "claro.com.br": "1_692", "mi.tv": "br#studio-universal" } },
+  { "id": "star",             "nome": "Star Channel",     "grupo": "Outros", "fontes": { "guiadetv.com": "star-channel", "claro.com.br": "1_1103", "mi.tv": "br#fox" } },
+  { "id": "amc",              "nome": "AMC",              "grupo": "Outros", "fontes": { "guiadetv.com": "amc", "meuguia.tv": "MGM", "claro.com.br": "1_1618", "mi.tv": "br#amc-brasil" } }
+]

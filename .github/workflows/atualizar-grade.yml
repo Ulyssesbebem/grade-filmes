@@ -1,0 +1,59 @@
+name: Atualizar grade
+
+on:
+  schedule:
+    # a cada 6 horas (horário UTC): 00:17, 06:17, 12:17, 18:17
+    - cron: '17 */6 * * *'
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ['canais.json', 'scripts/**', '.github/workflows/atualizar-grade.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atualizar-grade
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Baixar a ferramenta iptv-org/epg
+        run: |
+          git clone --depth 1 https://github.com/iptv-org/epg.git ../epg
+          cd ../epg
+          npm ci --no-audit --no-fund
+
+      - name: Coletar a programação
+        continue-on-error: true
+        run: |
+          node scripts/gerar-canais.mjs ../epg/meus.channels.xml
+          cd ../epg
+          npm run grab --- --channels=meus.channels.xml --output="../raw/{site}.xml" --days=2 --maxConnections=4 --timeout=30000
+
+      - name: Montar grade.json
+        run: |
+          ls -la ../raw || true
+          node scripts/converter.mjs ../raw data/grade.json
+
+      - name: Salvar no repositório
+        run: |
+          git config user.name "grade-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/grade.json
+          if git diff --cached --quiet; then
+            echo "Nada mudou."
+          else
+            git commit -m "Atualiza grade $(date -u +'%Y-%m-%d %H:%M') UTC"
+            git pull --rebase origin main
+            git push
+          fi
