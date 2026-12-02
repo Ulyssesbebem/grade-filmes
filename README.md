@@ -1,7 +1,7 @@
 # 🎬 Grade de Filmes
 
 App que mostra o que está passando agora (e mais tarde) nos canais de filmes da TV paga:
-Telecine, HBO, Cinemax, Megapix, Space, TNT, Paramount, Studio Universal, Star Channel e AMC.
+Telecine, HBO, Cinemax, Megapix, Space, TNT, Studio Universal e AMC.
 
 **Abrir o app:** https://ulyssesbebem.github.io/grade-filmes/
 

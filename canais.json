@@ -19,8 +19,6 @@
   { "id": "megapix",          "nome": "Megapix",          "grupo": "Outros", "fontes": { "guiadetv.com": "megapix", "meuguia.tv": "MPX", "claro.com.br": "1_532", "mi.tv": "br#megapix" } },
   { "id": "space",            "nome": "Space",            "grupo": "Outros", "fontes": { "guiadetv.com": "space", "meuguia.tv": "SPA", "claro.com.br": "1_897", "mi.tv": "br#space" } },
   { "id": "tnt",              "nome": "TNT",              "grupo": "Outros", "fontes": { "guiadetv.com": "tnt", "meuguia.tv": "TNT", "claro.com.br": "1_478", "mi.tv": "br#tnt" } },
-  { "id": "paramount",        "nome": "Paramount",        "grupo": "Outros", "fontes": { "guiadetv.com": "paramount-network", "meuguia.tv": "PAR", "mi.tv": "br#paramount-channel" } },
   { "id": "studio-universal", "nome": "Studio Universal", "grupo": "Outros", "fontes": { "guiadetv.com": "studio-universal", "meuguia.tv": "HAL", "claro.com.br": "1_692", "mi.tv": "br#studio-universal" } },
-  { "id": "star",             "nome": "Star Channel",     "grupo": "Outros", "fontes": { "guiadetv.com": "star-channel", "claro.com.br": "1_1103", "mi.tv": "br#fox" } },
   { "id": "amc",              "nome": "AMC",              "grupo": "Outros", "fontes": { "guiadetv.com": "amc", "meuguia.tv": "MGM", "claro.com.br": "1_1618", "mi.tv": "br#amc-brasil" } }
 ]
