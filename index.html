@@ -107,7 +107,7 @@
   .painel .cab h2 { margin: 0; font-size: 18px; flex: 1; }
   .puxador { width: 40px; height: 4px; border-radius: 4px; background: #3a4252; margin: 8px auto 0; }
   .fechar { font-size: 22px; color: var(--dim); padding: 4px 8px; }
-  .painel .dias { display: flex; gap: 6px; padding: 10px 16px 0; margin: 0; }
+  .painel .dias { display: flex; flex: none; gap: 6px; padding: 10px 16px 4px; margin: 0; overflow-x: auto; }
   .prog { overflow-y: auto; padding: 8px 16px calc(20px + env(safe-area-inset-bottom)); -webkit-overflow-scrolling: touch; }
   .item { display: grid; grid-template-columns: 52px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid #1c212b; }
   .item .h { font-variant-numeric: tabular-nums; color: var(--dim); font-size: 14px; padding-top: 1px; }
@@ -179,6 +179,8 @@
   }
   const dur = (s, e) => { const m = Math.round((e - s) / 60); return m >= 60 ? `${Math.floor(m / 60)}h${String(m % 60).padStart(2, '0')}` : `${m} min` }
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
+  const CAT = { children: 'Infantil', comedy: 'Comédia', action: 'Ação', drama: 'Drama', horror: 'Terror', thriller: 'Suspense', romance: 'Romance', adventure: 'Aventura', animation: 'Animação', documentary: 'Documentário', 'science fiction': 'Ficção científica', 'sci-fi': 'Ficção científica', fantasy: 'Fantasia', crime: 'Crime', mystery: 'Mistério', family: 'Família', music: 'Música', musical: 'Musical', western: 'Faroeste', war: 'Guerra', history: 'História', biography: 'Biografia', sports: 'Esportes', series: 'Série', movie: 'Filme', news: 'Notícias', reality: 'Reality', talk: 'Entrevistas', other: 'Outros' }
+  const cat = c => c ? c.split(' / ').map(x => CAT[x.trim().toLowerCase()] || x.trim()).join(' · ') : ''
   const norm = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
 
   function noAr(canal, t) {
@@ -238,7 +240,7 @@
           <div class="linha1"><span class="canal">${esc(c.nome)}</span><span class="fav ${fav ? 'on' : ''}" data-fav="${c.id}" role="button" aria-label="Favorito">${fav ? '★' : '☆'}</span></div>
           ${atual ? `
             <div class="titulo">${esc(atual.t)}</div>
-            <div class="meta">${fmtH(atual.s)}–${fmtH(atual.e)}${atual.c ? ' · ' + esc(atual.c) : ''}${resta ? ` · faltam ${resta >= 60 ? dur(0, resta * 60) : resta + ' min'}` : ''}</div>
+            <div class="meta">${fmtH(atual.s)}–${fmtH(atual.e)}${atual.c ? ' · ' + esc(cat(atual.c)) : ''}${resta ? ` · faltam ${resta >= 60 ? dur(0, resta * 60) : resta + ' min'}` : ''}</div>
             <div class="barra"><i style="width:${pct.toFixed(1)}%"></i></div>`
           : `<div class="titulo" style="color:var(--dim)">${c.p.length ? 'Sem informação para este horário' : 'Grade indisponível no momento'}</div>`}
           ${prox ? `<div class="depois">${fmtH(prox.s)} <b>${esc(prox.t)}</b></div>` : ''}
@@ -258,7 +260,7 @@
       return `<button class="res" data-c="${c.id}" data-s="${p.s}">
         <div class="quando ${ag ? 'ag' : ''}">${ag ? '● Passando agora' : `${fmtDia(p.s)}, ${fmtH(p.s)}`} · ${esc(c.nome)}</div>
         <div class="titulo">${esc(p.t)}</div>
-        <div class="meta">${fmtH(p.s)}–${fmtH(p.e)} (${dur(p.s, p.e)})${p.c ? ' · ' + esc(p.c) : ''}</div>
+        <div class="meta">${fmtH(p.s)}–${fmtH(p.e)} (${dur(p.s, p.e)})${p.c ? ' · ' + esc(cat(p.c)) : ''}</div>
       </button>`
     }).join('') : `<div class="vazio">Nada encontrado nas próximas horas para “${esc(termo)}”.</div>`
   }
@@ -314,7 +316,7 @@
         <div class="h">${fmtH(p.s)}</div>
         <div>
           <div class="t">${esc(p.t)}</div>
-          <div class="c">${dur(p.s, p.e)}${p.c ? ' · ' + esc(p.c) : ''}${p.ep ? ' · ' + esc(p.ep) : ''}</div>
+          <div class="c">${dur(p.s, p.e)}${p.c ? ' · ' + esc(cat(p.c)) : ''}${p.ep ? ' · ' + esc(p.ep) : ''}</div>
           ${p.d ? `<div class="d">${esc(p.d)}</div>` : ''}
           ${p.i && cls !== 'passou' ? `<img src="${esc(p.i)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
         </div>
